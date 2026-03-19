@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+
+/**
+ * FTPS Accelerator - Binary Entry Point
+ */
+
+const { main } = require('../dist/cli');
+
+// Pass process.argv to main
+main(process.argv).catch(error => {
+  console.error('\x1b[31m%s\x1b[0m', `Error: ${error.message}`);
+  process.exit(1);
+});
